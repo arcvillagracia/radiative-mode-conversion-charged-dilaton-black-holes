@@ -1,18 +1,48 @@
 # Reproducibility
 
-This repository supports reproduction of the calculations and figures reported in **Radiative mode conversion and asymptotic scattering structure of charged dilaton black holes**.
+This repository provides the reference calculations associated with **Radiative mode conversion and asymptotic scattering structure of charged dilaton black holes**.
 
-For each released result, the reproducibility record will identify:
+## Figure-to-equation map
 
-1. the corresponding equation, result, figure, table, or benchmark in the paper;
-2. the required parameters, constants, units, conventions, and numerical domain;
-3. the numerical evaluation and sampling settings;
-4. any branch choice, normalization, interpolation, smoothing, cutoff, or post-processing used;
-5. the exact reproduction command;
-6. the expected output;
-7. representative numerical checks or limiting-case checks supported by the paper;
-8. the software version, Git commit SHA, and archived DOI.
+| Paper output | Public calculation | Paper equations / values |
+|---|---|---|
+| Fig. 5 | scalar angular density | normalized \(|Y_{30}|^2\) pattern and reported scalar fraction |
+| Fig. 6 | \(m=1\) electromagnetic angular power | Eq. (251), \(C_+=0.0829344498\), \(C_-=0.0530979553\) |
+| Fig. 7 | \(m=3\) electromagnetic angular power | Eqs. (255)-(257) |
+| Fig. 8 | prepared helicity angular power | Eqs. (259)-(263) |
+| Fig. 23 | background geometric and thermodynamic ratios | Eqs. (E8)-(E12) |
 
-The released code will generate the reported outputs from the documented equations and declared inputs rather than relying on undocumented final numerical values.
+## Commands
 
-If a reported result requires an additional computational step beyond direct evaluation of a published equation, that step must be included or otherwise documented before the result is described as reproducible.
+Generate all supported figures:
+
+\`\`\`bash
+python reproduce_figures.py --figure all
+\`\`\`
+
+Generate one figure:
+
+\`\`\`bash
+python reproduce_figures.py --figure 23
+\`\`\`
+
+Run the numerical checks:
+
+\`\`\`bash
+python -m unittest discover -s tests -v
+\`\`\`
+
+## Numerical checks
+
+The reference tests verify:
+
+- \(\int |Y_{30}|^2\,d\Omega=1\);
+- phase independence of the integrated power for the \(m=1\) and \(m=3\) angular distributions;
+- the Fig. 5 polar-axis density \(0.29205\ {\rm sr}^{-1}\);
+- at \(M=1\), \(Q/M=0.8\), \(a=2\): \(b_c/M=4.671481\), \(M T_H=0.041428\), and \(S_{BH}/M^2=9.217545\).
+
+The scripts use deterministic grids. No network access or runtime downloads are required.
+
+## Output
+
+By default, each figure is written in PNG, PDF, and SVG format under \`output/\`. The numerical reference values are stored in \`reference/reference_values.json\`.
